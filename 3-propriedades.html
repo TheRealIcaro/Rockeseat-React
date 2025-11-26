@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rockeseat - React.js - Fundamentos</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        const buttonVariants = { 
+          default: "bg-blue-500 hover:bg-blue-600 ",
+          primary: "bg-red-500 hover:bg-red-600"
+        }
+
+      function Button({ variant='default' , children, className,...props }) {
+
+        return (
+          <button className={`
+            px-3 py-2 cursor-pointer rounded text-white hover:text-gray-200 hover:scale-105 active:scale-90 transition-all duration-300
+            ${buttonVariants[variant]}
+            ${className}
+          `}
+          {...props}
+          > 
+            {children}
+          </button>
+        );
+      }
+      function App() {
+        return (
+          <main className="flex gap-2 p-3">
+            <Button className="mr-6" title="Enviar">Enviar</Button>
+            <Button variant="primary">Cancelar</Button>
+          </main>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
